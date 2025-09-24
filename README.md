@@ -50,7 +50,13 @@
 - Django 3.2+
 - PostgreSQL/MySQL/SQLite
 
-### نصب
+### نصب از PyPI (توصیه شده)
+
+```bash
+pip install django-data-exflow
+```
+
+### نصب از منبع
 
 1. **کلون کردن پروژه**:
 ```bash
@@ -63,7 +69,23 @@ cd django-data-exflow
 pip install -r requirements.txt
 ```
 
-3. **تنظیمات پایگاه داده**:
+3. **نصب پکیج**:
+```bash
+pip install -e .
+```
+
+### تنظیمات Django
+
+4. **اضافه کردن به INSTALLED_APPS**:
+```python
+# settings.py
+INSTALLED_APPS = [
+    # ... other apps
+    'data_exflow',
+]
+```
+
+5. **تنظیمات پایگاه داده**:
 ```python
 # settings.py
 DATABASES = {
@@ -78,18 +100,29 @@ DATABASES = {
 }
 ```
 
-4. **اجرای مایگریشن‌ها**:
+6. **اجرای مایگریشن‌ها**:
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-5. **ایجاد کاربر ادمین**:
+7. **ایجاد کاربر ادمین**:
 ```bash
 python manage.py createsuperuser
 ```
 
-6. **اجرای سرور**:
+8. **اضافه کردن URL ها**:
+```python
+# urls.py (main project)
+from django.urls import path, include
+
+urlpatterns = [
+    # ... other patterns
+    path('data-exflow/', include('data_exflow.urls')),
+]
+```
+
+9. **اجرای سرور**:
 ```bash
 python manage.py runserver
 ```
@@ -115,6 +148,14 @@ CACHES = {
 ```
 
 ## 📖 استفاده
+
+### دسترسی به رابط کاربری
+
+پس از نصب و تنظیم، می‌توانید از طریق آدرس زیر به رابط کاربری دسترسی پیدا کنید:
+
+```
+http://localhost:8000/data-exflow/
+```
 
 ### ورود داده
 

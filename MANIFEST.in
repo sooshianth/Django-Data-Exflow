@@ -1,0 +1,35 @@
+include README.md
+include LICENSE
+include requirements.txt
+include setup.py
+include MANIFEST.in
+include pyproject.toml
+include CHANGELOG.md
+include CONTRIBUTING.md
+include QUICKSTART.md
+include test_settings.py
+include test_urls.py
+
+# Include Django app files
+recursive-include data_exflow *.py
+recursive-include data_exflow/templates *.html
+recursive-include data_exflow/static *.css *.js *.png *.jpg *.jpeg *.gif *.svg
+recursive-include data_exflow/migrations *.py
+recursive-include data_exflow/templatetags *.py
+
+# Include package data
+include data_exflow/__init__.py
+include data_exflow/apps.py
+include data_exflow/models.py
+include data_exflow/views.py
+include data_exflow/urls.py
+include data_exflow/admin.py
+include data_exflow/utils.py
+
+# Exclude unnecessary files
+exclude *.pyc
+exclude *.pyo
+exclude *.pyd
+exclude __pycache__
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
